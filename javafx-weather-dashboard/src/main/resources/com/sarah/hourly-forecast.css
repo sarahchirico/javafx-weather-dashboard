@@ -1,0 +1,38 @@
+.hourly-forecast-chart {
+    -fx-background-color: rgba(255, 255, 255, 0.2);
+    -fx-background-radius: 12px;
+}
+
+.hourly-forecast-chart .chart-title {
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.hourly-forecast-chart .chart-plot-background {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+}
+
+.hourly-forecast-chart .chart-vertical-grid-lines,
+.hourly-forecast-chart .chart-horizontal-grid-lines {
+    -fx-stroke: rgba(255, 255, 255, 0.22);
+}
+
+.hourly-forecast-chart .axis {
+    -fx-tick-label-fill: white;
+}
+
+.hourly-forecast-chart .axis-label {
+    -fx-text-fill: white;
+}
+
+.hourly-forecast-chart .axis-tick-mark,
+.hourly-forecast-chart .axis-minor-tick-mark,
+.hourly-forecast-chart .axis-line {
+    -fx-stroke: rgba(255, 255, 255, 0.7);
+}
+
+.hourly-forecast-chart .default-color0.chart-series-line {
+    -fx-stroke: white;
+    -fx-stroke-width: 2px;
+}
