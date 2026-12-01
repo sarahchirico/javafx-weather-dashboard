@@ -3,6 +3,7 @@ package com.sarah;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThrows;
 
+import java.time.ZonedDateTime;
 import org.junit.Test;
 
 public class TimeBasedGreetingTest {
@@ -13,7 +14,7 @@ public class TimeBasedGreetingTest {
 
         String result = greeting.getGreeting(9);
 
-        assertEquals("Good morning! ◝(ᵔᵕᵔ)◜", result);
+        assertEquals("Good morning! ( ˶´ ᵕ `˶ )", result);
     }
 
     @Test 
@@ -22,7 +23,7 @@ public class TimeBasedGreetingTest {
 
         String result = greeting.getGreeting(14);
 
-        assertEquals("Good afternoon! ٩(^ᗜ^ )و", result);
+        assertEquals("Good afternoon! ( ˶ˆ▽ˆ˵ )", result);
     }
 
     @Test 
@@ -31,7 +32,7 @@ public class TimeBasedGreetingTest {
 
         String result = greeting.getGreeting(20);
 
-        assertEquals("Good evening! ᶻ z 𐰁 (っ‸-)", result);
+        assertEquals("Good evening! (っ‸-)", result);
     }
 
     @Test 
@@ -40,7 +41,7 @@ public class TimeBasedGreetingTest {
 
         String result = greeting.getGreeting(0);
 
-        assertEquals("Good evening! ᶻ z 𐰁 (っ‸-)", result);
+        assertEquals("Good evening! (っ‸-)", result);
     }
 
     @Test 
@@ -49,7 +50,7 @@ public class TimeBasedGreetingTest {
 
         String result = greeting.getGreeting(4);
 
-        assertEquals("Good evening! ᶻ z 𐰁 (っ‸-)", result);
+        assertEquals("Good evening! (っ‸-)", result);
     }
 
     @Test 
@@ -58,7 +59,7 @@ public class TimeBasedGreetingTest {
 
         String result = greeting.getGreeting(5);
 
-        assertEquals("Good morning! ◝(ᵔᵕᵔ)◜", result);
+        assertEquals("Good morning! ( ˶´ ᵕ `˶ )", result);
     }
 
     @Test 
@@ -67,7 +68,17 @@ public class TimeBasedGreetingTest {
 
         String result = greeting.getGreeting(12);
 
-        assertEquals("Good afternoon! ٩(^ᗜ^ )و", result);
+        assertEquals("Good afternoon! ( ˶ˆ▽ˆ˵ )", result);
+    }
+
+    @Test
+    public void identifiesEveningForTheGreetingPeriod() {
+        TimeBasedGreeting greeting = new TimeBasedGreeting();
+
+        assertEquals(true, greeting.isEvening(ZonedDateTime.parse("2026-11-30T04:00:00Z")));
+        assertEquals(false, greeting.isEvening(ZonedDateTime.parse("2026-11-30T05:00:00Z")));
+        assertEquals(false, greeting.isEvening(ZonedDateTime.parse("2026-11-30T16:00:00Z")));
+        assertEquals(true, greeting.isEvening(ZonedDateTime.parse("2026-11-30T17:00:00Z")));
     }
 
     @Test 
