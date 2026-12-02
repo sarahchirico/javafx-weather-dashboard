@@ -8,7 +8,10 @@ import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import javafx.animation.Animation;
+import javafx.animation.KeyFrame;
 import javafx.animation.PauseTransition;
+import javafx.animation.Timeline;
 import javafx.application.Application;
 import javafx.concurrent.Task;
 import javafx.geometry.Insets;
@@ -62,6 +65,7 @@ public class App extends Application {
     private BorderPane root;
     private Task<List<Location>> activeSearch;
     private Task<WeatherForecast> activeForecastTask;
+    private Timeline locationClockTimeline;
     private Label dashboardStatusLabel;
     private Label currentTimeLabel;
     private Label currentTemperatureLabel;
@@ -160,6 +164,7 @@ public class App extends Application {
 
     @Override
     public void stop() {
+        stopLocationClock();
         if (activeSearch != null) {
             activeSearch.cancel();
         }
@@ -290,9 +295,9 @@ public class App extends Application {
         dashboardStatusLabel = new Label("Loading current weather...");
         dashboardStatusLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: white;");
 
-        currentTimeLabel = new Label(
-                ZonedDateTime.now(selectedLocationZone).format(LOCATION_TIME_FORMAT));
+        currentTimeLabel = new Label();
         currentTimeLabel.setStyle("-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white;");
+        startLocationClock();
         currentWeatherIconView = new ImageView();
         currentWeatherIconView.setFitWidth(120);
         currentWeatherIconView.setFitHeight(120);
@@ -396,7 +401,7 @@ public class App extends Application {
 
     private void updateCurrentWeatherPanel(CurrentWeather currentWeather) {
         ZonedDateTime locationTime = ZonedDateTime.now(selectedLocationZone);
-        currentTimeLabel.setText(locationTime.format(LOCATION_TIME_FORMAT));
+        updateLocationClock();
         currentWeatherDescriptionLabel.setText(
                 weatherDescriptionMapper.getDescription(currentWeather.getCondition()));
         currentWeatherIconView.setImage(loadDashboardImage(
@@ -605,6 +610,7 @@ public class App extends Application {
     }
 
     private void showLocationSearch() {
+        stopLocationClock();
         cancelForecastRequest();
         dashboardVisible = false;
         currentForecast = null;
@@ -613,6 +619,26 @@ public class App extends Application {
         ZonedDateTime localTime = ZonedDateTime.now();
         greetingLabel.setText(timeBasedGreeting.getGreeting(localTime));
         updateBackground(localTime);
+    }
+
+    private void startLocationClock() {
+        stopLocationClock();
+        updateLocationClock();
+        locationClockTimeline = new Timeline(
+                new KeyFrame(Duration.seconds(1), event -> updateLocationClock()));
+        locationClockTimeline.setCycleCount(Animation.INDEFINITE);
+        locationClockTimeline.play();
+    }
+
+    private void updateLocationClock() {
+        currentTimeLabel.setText(ZonedDateTime.now(selectedLocationZone).format(LOCATION_TIME_FORMAT));
+    }
+
+    private void stopLocationClock() {
+        if (locationClockTimeline != null) {
+            locationClockTimeline.stop();
+            locationClockTimeline = null;
+        }
     }
 
     private void cancelForecastRequest() {
