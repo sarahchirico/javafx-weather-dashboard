@@ -10,7 +10,6 @@ public class HourlyForecast {
     private LocalDateTime time;
     private double temperature;
     private int precipitationProbability;
-    private WeatherCondition condition;
 
     /**
      * Constructs an HourlyForecast object with the specified weather information.
@@ -18,14 +17,12 @@ public class HourlyForecast {
      * @param time the forecasted time
      * @param temperature the forecasted temperature
      * @param precipitationProbability the forecasted precipitation probability
-     * @param condition the forecasted weather condition
      */
     public HourlyForecast(LocalDateTime time, double temperature,
                           int precipitationProbability, WeatherCondition condition) {
         this.time = time;
         this.temperature = temperature;
         this.precipitationProbability = precipitationProbability;
-        this.condition = condition;
     }
 
     /** 
@@ -80,23 +77,5 @@ public class HourlyForecast {
      */
     public void setPrecipitationProbability(int precipitationProbability) {
         this.precipitationProbability = precipitationProbability;
-    }
-
-    /** 
-     * Returns the forecasted weather condition.
-     * 
-     * @return the forecasted weather condition
-     */
-    public WeatherCondition getCondition() {
-        return condition;
-    }
-
-    /** 
-     * Updates the forecasted weather condition.
-     * 
-     * @param condition the new forecasted weather condition
-     */
-    public void setCondition(WeatherCondition condition) {
-        this.condition = condition;
     }
 }
