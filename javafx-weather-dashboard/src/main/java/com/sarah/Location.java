@@ -148,10 +148,12 @@ public class Location {
     @Override
     public String toString() {
         StringBuilder label = new StringBuilder(name);
-        if (region != null && !region.isEmpty()) {
+        if (region != null && !region.isEmpty()
+                && !region.equalsIgnoreCase(name)) {
             label.append(", ").append(region);
         }
-        if (country != null && !country.isEmpty()) {
+        if (country != null && !country.isEmpty()
+                && !country.equalsIgnoreCase(name)) {
             label.append(", ").append(country);
         }
         return label.toString();
