@@ -27,9 +27,13 @@ public class GeocodingService {
      * Constructs a GeocodingService and initializes and HTTP client with a connection timeout.
      */
     public GeocodingService() {
-        this.httpClient = HttpClient.newBuilder()
+        this(HttpClient.newBuilder()
                 .connectTimeout(Duration.ofSeconds(10))
-                .build();
+                .build());
+    }
+
+    GeocodingService(HttpClient httpClient) {
+        this.httpClient = httpClient;
     }
 
     /** 
