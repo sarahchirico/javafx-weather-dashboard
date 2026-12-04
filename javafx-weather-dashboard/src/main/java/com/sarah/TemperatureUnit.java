@@ -4,7 +4,9 @@ package com.sarah;
  * Represents a temperature unit and its display symbol.
  */
 public enum TemperatureUnit {
+    /** Represents degrees Celsius */
     CELSIUS("C"),
+    /** Represents degrees Fahrenheit */
     FAHRENHEIT("F");
 
     private final String symbol;

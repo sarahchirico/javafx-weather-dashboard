@@ -4,6 +4,9 @@ import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.Objects;
 
+/**
+ * Generates time-based greeting messages using the current time or a supplied date and time.
+ */
 public class TimeBasedGreeting {
 
     /**
