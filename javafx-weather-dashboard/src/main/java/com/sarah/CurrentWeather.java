@@ -8,17 +8,20 @@ package com.sarah;
 public class CurrentWeather {
     private WeatherCondition condition;
     private double temperature;
+    private boolean isDay;
 
     /**
      * Constructs a CurrentWeather object with the specified weather information.
      * 
      * @param condition the current weather condition
      * @param temperature the current temperature
+     * @param isDay true if it is daytime, false if it is nighttime
      */
 
     public CurrentWeather(WeatherCondition condition, double temperature, boolean isDay) {
         this.condition = condition;
         this.temperature = temperature;
+        this.isDay = isDay;
     }
 
     /** 
@@ -55,5 +58,23 @@ public class CurrentWeather {
      */
     public void setTemperature(double temperature) {
         this.temperature = temperature;
+    }
+
+    /** 
+     * Checks whether it is currently daytime.
+     * 
+     * @return true if it is daytime, false if it is nighttime
+     */
+    public boolean isDay() {
+        return isDay;
+    }
+
+    /** 
+     * Updates whether it is currently daytime or nighttime.
+     * 
+     * @param day true if it is daytime, false if it is nighttime
+     */
+    public void setDay(boolean day) {
+        isDay = day;
     }
 }

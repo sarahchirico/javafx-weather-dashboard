@@ -28,6 +28,7 @@ class WeatherForecast {
 class CurrentWeather {
     - condition: WeatherCondition
     - temperature: double
+    - isDay: boolean
 }
 
 class DailyForecast {
@@ -43,6 +44,7 @@ class HourlyForecast {
     - time: LocalDateTime
     - temperature: double
     - precipitationProbability: int
+    - condition: WeatherCondition
 }
 
 class WeatherConditionMapper {

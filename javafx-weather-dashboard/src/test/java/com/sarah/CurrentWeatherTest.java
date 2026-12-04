@@ -1,7 +1,9 @@
 package com.sarah;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
@@ -18,6 +20,7 @@ public class CurrentWeatherTest {
         // Assert
         assertSame(condition, weather.getCondition());
         assertEquals(72.5, weather.getTemperature(), 0.0);
+        assertTrue(weather.isDay());
     }
 
     @Test
@@ -28,9 +31,11 @@ public class CurrentWeatherTest {
         // Act
         weather.setCondition(WeatherCondition.RAIN);
         weather.setTemperature(55.25);
+        weather.setDay(false);
 
         // Assert
         assertEquals(WeatherCondition.RAIN, weather.getCondition());
         assertEquals(55.25, weather.getTemperature(), 0.0);
+        assertFalse(weather.isDay());
     }
 }

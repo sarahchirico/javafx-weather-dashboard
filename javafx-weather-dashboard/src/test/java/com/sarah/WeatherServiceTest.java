@@ -36,6 +36,7 @@ public class WeatherServiceTest {
         assertEquals(location, forecast.getLocation());
         assertEquals(WeatherCondition.CLEAR, forecast.getCurrentWeather().getCondition());
         assertEquals(70.5, forecast.getCurrentWeather().getTemperature(), 0.0);
+        assertTrue(forecast.getCurrentWeather().isDay());
         assertEquals(7, forecast.getDailyForecasts().size());
         assertEquals("2026-11-27", forecast.getDailyForecasts().get(0).getDate().toString());
     }

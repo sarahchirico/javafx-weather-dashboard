@@ -1,6 +1,7 @@
 package com.sarah;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertSame;
 
 import java.time.LocalDateTime;
 
@@ -21,6 +22,7 @@ public class HourlyForecastTest {
         assertEquals(time, forecast.getTime());
         assertEquals(48.5, forecast.getTemperature(), 0.0);
         assertEquals(80, forecast.getPrecipitationProbability());
+        assertSame(condition, forecast.getCondition());
     }
 
     @Test
@@ -33,10 +35,12 @@ public class HourlyForecastTest {
         forecast.setTime(LocalDateTime.of(2026, 11, 27, 16, 30));
         forecast.setTemperature(50.0);
         forecast.setPrecipitationProbability(25);
+        forecast.setCondition(WeatherCondition.CLOUDY);
 
         // Assert
         assertEquals(LocalDateTime.of(2026, 11, 27, 16, 30), forecast.getTime());
         assertEquals(50.0, forecast.getTemperature(), 0.0);
         assertEquals(25, forecast.getPrecipitationProbability());
+        assertEquals(WeatherCondition.CLOUDY, forecast.getCondition());
     }
 }
