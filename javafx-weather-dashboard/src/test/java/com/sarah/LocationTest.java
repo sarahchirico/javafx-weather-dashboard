@@ -70,4 +70,12 @@ public class LocationTest {
         // Assert
         assertEquals("Reykjavik", label);
     }
+
+    @Test
+    public void toStringOmitsRegionAndCountryThatMatchTheName() {
+        Location location = new Location("Boston", "boston", "BOSTON",
+                42.3601, -71.0589, "America/New_York");
+
+        assertEquals("Boston", location.toString());
+    }
 }

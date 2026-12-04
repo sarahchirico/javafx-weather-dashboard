@@ -68,6 +68,9 @@
                             <goal>check</goal>
                         </goals>
                         <configuration>
+                            <excludes>
+                                <exclude>com/sarah/App*</exclude>
+                            </excludes>
                             <rules>
                                 <rule>
                                     <element>CLASS</element>
@@ -83,9 +86,6 @@
                                             <minimum>0.70</minimum>
                                         </limit>
                                     </limits>
-                                    <excludes>
-                                        <exclude>com/sarah/App*</exclude>
-                                    </excludes>
                                 </rule>
                             </rules>
                         </configuration>
