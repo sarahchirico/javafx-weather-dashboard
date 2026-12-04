@@ -1,6 +1,7 @@
 package com.sarah;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertThrows;
 
 import org.junit.Test;
 
@@ -75,5 +76,12 @@ public class WeatherDescriptionMapperTest {
         String description = mapper.getDescription(WeatherCondition.THUNDERSTORM);
 
         assertEquals("Thunderstorms", description);
+    }
+
+    @Test
+    public void rejectsNullCondition() {
+        WeatherDescriptionMapper mapper = new WeatherDescriptionMapper();
+
+        assertThrows(IllegalArgumentException.class, () -> mapper.getDescription(null));
     }
 }

@@ -2,7 +2,9 @@ package com.sarah;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThrows;
+import static org.junit.Assert.assertTrue;
 
+import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import org.junit.Test;
 
@@ -97,5 +99,30 @@ public class TimeBasedGreetingTest {
         assertThrows(IllegalArgumentException.class, () -> {
             greeting.getGreeting(24);
         });
+    }
+
+    @Test
+    public void supportsZoneAndDateTimeOverloads() {
+        TimeBasedGreeting greeting = new TimeBasedGreeting();
+        ZonedDateTime morning = ZonedDateTime.parse("2026-11-30T09:00:00Z");
+
+        assertEquals("Good morning! ( ˶´ ᵕ `˶ )", greeting.getGreeting(morning));
+        assertTrue(isGreeting(greeting.getGreeting(ZoneId.of("UTC"))));
+        assertTrue(isGreeting(greeting.getGreeting()));
+    }
+
+    @Test
+    public void rejectsNullTimeInputs() {
+        TimeBasedGreeting greeting = new TimeBasedGreeting();
+
+        assertThrows(NullPointerException.class, () -> greeting.getGreeting((ZoneId) null));
+        assertThrows(NullPointerException.class, () -> greeting.getGreeting((ZonedDateTime) null));
+        assertThrows(NullPointerException.class, () -> greeting.isEvening(null));
+    }
+
+    private boolean isGreeting(String value) {
+        return value.equals("Good morning! ( ˶´ ᵕ `˶ )")
+                || value.equals("Good afternoon! ( ˶ˆ▽ˆ˵ )")
+                || value.equals("Good evening! (っ‸-)");
     }
 }
